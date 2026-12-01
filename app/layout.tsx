@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://kseniajarikova.github.io/ssp2026-course-selector/'),
   title: 'Куда дальше? — подбор курса #SEKTA',
   description: 'Короткий алгоритм, который поможет выбрать следующий курс #SEKTA.',
   openGraph: {
