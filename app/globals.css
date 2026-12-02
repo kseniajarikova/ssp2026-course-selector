@@ -52,26 +52,25 @@ button, a { font: inherit; }
 }
 .brand {
   display: grid;
-  grid-template-columns: auto auto;
-  align-items: end;
-  gap: .15rem;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: .12rem;
   width: fit-content;
   color: inherit;
   text-decoration: none;
   font-family: Impact, 'Arial Narrow', sans-serif;
   font-style: italic;
   letter-spacing: -.05em;
-  line-height: .75;
-  padding: 0;
+  line-height: 1;
+  padding: .45rem 0;
   border: 0;
   background: transparent;
   cursor: pointer;
 }
-.brand-stack { display: grid; justify-items: start; line-height: .72; }
-.brand-stack small { margin: 0 0 .22rem .05rem; color: #f7fbff; font-family: Arial, Helvetica, sans-serif; font-size: .5rem; font-style: normal; font-weight: 800; letter-spacing: .03em; line-height: 1; }
-.brand-stack > span { color: var(--lime); font-size: 1.05rem; }
-.brand-stack > b { color: #e9f1fa; font-size: 1.05rem; }
-.brand > em { color: var(--lilac); font-size: 2.55rem; font-style: italic; }
+.brand > small { margin-bottom: .12rem; color: #f7fbff; font-family: Arial, Helvetica, sans-serif; font-size: .55rem; font-style: normal; font-weight: 800; letter-spacing: .04em; }
+.brand > span { color: var(--lime); font-size: 1.05rem; }
+.brand > b { color: #e9f1fa; font-size: 1.05rem; }
+.brand > em { color: var(--lilac); font-size: 1.75rem; font-style: italic; }
 
 .quiz-wrap {
   width: min(1180px, 100%);
@@ -106,16 +105,8 @@ button, a { font: inherit; }
 h1 {
   max-width: 850px;
   margin: 0;
-  font-family: Impact, 'Arial Narrow', sans-serif;
-  font-size: clamp(3rem, 7vw, 6.5rem);
-  font-style: italic;
-  font-weight: 900;
-  letter-spacing: -.035em;
-  line-height: .9;
-  text-transform: uppercase;
-}
-.question-start h1 {
   font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(3rem, 7vw, 6.5rem);
   font-style: normal;
   font-weight: 400;
   letter-spacing: -.045em;
@@ -133,7 +124,7 @@ h1 {
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-rows: auto;
-  align-items: center;
+  align-items: start;
   gap: .7rem 1rem;
   white-space: normal;
   text-align: left;
@@ -152,7 +143,7 @@ h1 {
 .choice-copy { display: flex; flex-direction: column; gap: .55rem; }
 .choice-copy strong { font-size: 1.3rem; font-weight: 900; }
 .choice-copy small { font-size: .84rem; line-height: 1.38; opacity: .78; }
-.choice-arrow { grid-column: 2; grid-row: 1; justify-self: end; align-self: end; width: 23px; height: 23px; }
+.choice-arrow { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; width: 23px; height: 23px; }
 .side-note {
   position: relative;
   padding: 1.5rem;
@@ -170,8 +161,10 @@ h1 {
   top: -2.65rem;
   left: 1rem;
   color: #f5ff65;
-  font-size: 2.35rem;
-  line-height: 1;
+  width: 2.4rem;
+  height: 2.4rem;
+  fill: currentColor;
+  stroke-width: 1.5;
   transform: rotate(12deg);
 }
 .question-view, .result-view { animation: reveal .38s ease both; }
@@ -231,7 +224,7 @@ h1 {
 .promo-list {
   margin: .2rem 0 1.8rem;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: .75rem;
 }
 .promo-card {

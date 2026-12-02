@@ -8,6 +8,7 @@ import {
   ExternalLink,
   Mail,
   RotateCcw,
+  Sparkle,
   Sparkles,
 } from 'lucide-react';
 
@@ -126,7 +127,7 @@ const questions: Record<string, Question> = {
     title: 'Какой формат хочется?',
     lead: 'Выбери короткую программу для конкретной задачи или более длинный маршрут.',
     options: [
-      { title: 'Короткий фокус', text: 'Мягкая работа с конкретной задачей на 2–3 недели.', next: 'soft-gentle', tone: 'lilac' },
+      { title: 'Короткая программа', text: 'Мягкая работа с конкретной задачей на 2–3 недели.', next: 'soft-gentle', tone: 'lilac' },
       { title: 'Комплексная программа', text: 'Длинный маршрут с тренировками и рекомендациями.', next: 'soft-kids', tone: 'pink' },
     ],
   },
@@ -168,26 +169,30 @@ const questions: Record<string, Question> = {
   },
 };
 
-const complexPromos: Promo[] = [
+const superPowerPromos: Promo[] = [
   {
     code: 'DOITAGAIN_SP26',
     discount: 'Скидка 2 000 ₽ на повторное прохождение',
     validity: 'Действует по 20.01.2027 включительно',
   },
+];
+
+const complexPromos: Promo[] = [
   {
     code: 'HERO_SP26',
     discount: 'Скидка 1 000 ₽ на комплексные программы любого формата',
-    validity: 'Действует с 24.12.2026 по 19.03.2027 · в СУЗ — до 29.03.2027',
+    validity: 'Действует с 24.12.2026 по 19.03.2027',
   },
 ];
 
 const results: Record<string, Result> = {
   superpower: {
-    kicker: 'ЗНАКОМЫЙ КУРС · НОВЫЙ СЕЗОН',
+    kicker: 'КО ВТОРОМУ СТАРТУ ПОДГОТОВИЛИ',
     title: 'Soft / Super Power',
-    description: 'Пройди сезонную программу ещё раз: внутри шесть новых тренировок, знакомый ритм и новый маршрут.',
-    meta: 'Новый сезон · 6 новых тренировок',
+    description: 'Ко второму старту подготовили шесть новых тренировок — можно пройти программу ещё раз в знакомом ритме и по обновлённому маршруту.',
+    meta: '6 новых тренировок · знакомый формат',
     href: tracked('https://sektaschool.ru/online/winterpower', 'super_power_repeat'),
+    promos: superPowerPromos,
     tone: 'pink',
   },
   vip: {
@@ -405,11 +410,9 @@ export default function Home() {
     <main className="site-shell">
       <header className="topbar">
         <button className="brand" onClick={reset} aria-label="Soft & Super Power — начать заново">
-          <span className="brand-stack">
-            <small>#sekta</small>
-            <span>SOFT</span>
-            <b>SUPER</b>
-          </span>
+          <small>#sekta</small>
+          <span>SOFT</span>
+          <b>SUPER</b>
           <em>POWER</em>
         </button>
       </header>
@@ -446,7 +449,7 @@ export default function Home() {
         </div>
 
         <aside className="side-note" aria-label="Как работает подбор">
-          <span className="asterisk">✳</span>
+          <Sparkle className="asterisk" aria-hidden="true" />
           <p>Выбирай то, что ближе по ощущениям — маршрут можно изменить в любой момент.</p>
           {history.length > 1 && <Button className="side-reset" onClick={reset}><RotateCcw aria-hidden="true" /> Сначала</Button>}
         </aside>
