@@ -410,10 +410,7 @@ export default function Home() {
     <main className="site-shell">
       <header className="topbar">
         <button className="brand" onClick={reset} aria-label="Soft & Super Power — начать заново">
-          <small>#sekta</small>
-          <span>SOFT</span>
-          <b>SUPER</b>
-          <em>POWER</em>
+          <img className="brand-logo" src="super-power-logo.svg" alt="Soft Super Power" />
         </button>
       </header>
 
