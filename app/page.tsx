@@ -46,7 +46,7 @@ const questions: Record<string, Question> = {
   start: {
     eyebrow: 'НАЙДИ СВОЙ СЛЕДУЮЩИЙ КУРС',
     title: 'Как хочется двигаться дальше?',
-    lead: 'Ответь на несколько коротких вопросов — покажем программу, которая подходит именно сейчас.',
+    lead: 'Ответь на несколько вопросов — покажем программу, которая подходит именно сейчас.',
     options: [
       {
         title: 'Super',
@@ -75,6 +75,7 @@ const questions: Record<string, Question> = {
     options: [
       { title: 'Короткий фокус', text: 'Одна понятная цель и курс на 2–3 недели.', next: 'super-press', tone: 'lime' },
       { title: 'Комплексная программа', text: 'Система тренировок, питания и последовательный прогресс.', next: 'super-technique', tone: 'lilac' },
+      { title: 'Пройти Super Power ещё раз', text: 'Внутри — 6 новых тренировок!', next: 'result:superpower', tone: 'pink' },
     ],
   },
   'super-press': {
@@ -161,6 +162,14 @@ const questions: Record<string, Question> = {
 };
 
 const results: Record<string, Result> = {
+  superpower: {
+    kicker: 'ЗНАКОМЫЙ КУРС · НОВЫЙ СЕЗОН',
+    title: 'Soft / Super Power',
+    description: 'Пройди сезонную программу ещё раз: внутри шесть новых тренировок, знакомый ритм и новый маршрут.',
+    meta: 'Новый сезон · 6 новых тренировок',
+    href: tracked('https://sektaschool.ru/online/winterpower', 'super_power_repeat'),
+    tone: 'pink',
+  },
   vip: {
     kicker: 'ИНДИВИДУАЛЬНЫЙ МАРШРУТ',
     title: 'Премиальный формат VIP',
@@ -356,10 +365,13 @@ export default function Home() {
     <main className="site-shell">
       <header className="topbar">
         <button className="brand" onClick={reset} aria-label="Soft & Super Power — начать заново">
-          <span>SOFT</span><b>SUPER</b><em>POWER</em>
+          <span className="brand-stack">
+            <small>#sekta</small>
+            <span>SOFT</span>
+            <b>SUPER</b>
+          </span>
+          <em>POWER</em>
         </button>
-        <p className="season">КУДА ДАЛЬШЕ · 2026</p>
-        <span className="top-chip">#SEKTA</span>
       </header>
 
       <section className="quiz-wrap" aria-label="Подбор следующего курса">
@@ -371,7 +383,7 @@ export default function Home() {
           </div>
 
           {question && (
-            <div className="question-view" key={current}>
+            <div className={`question-view${current === 'start' ? ' question-start' : ''}`} key={current}>
               <p className="eyebrow">{question.eyebrow}</p>
               <h1>{question.title}</h1>
               <p className="lead">{question.lead}</p>
@@ -395,7 +407,7 @@ export default function Home() {
 
         <aside className="side-note" aria-label="Как работает подбор">
           <span className="asterisk">✳</span>
-          <p><strong>Без правильных ответов.</strong> Выбирай то, что ближе по ощущениям — маршрут можно изменить в любой момент.</p>
+          <p>Выбирай то, что ближе по ощущениям — маршрут можно изменить в любой момент.</p>
           {history.length > 1 && <Button className="side-reset" onClick={reset}><RotateCcw aria-hidden="true" /> Сначала</Button>}
         </aside>
       </section>

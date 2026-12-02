@@ -46,15 +46,15 @@ button, a { font: inherit; }
 .site-shell { min-height: 100vh; padding: 0 3.5vw 3.5vw; }
 .topbar {
   min-height: 76px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
-  gap: 1rem;
   border-bottom: 1px solid rgba(255,255,255,.2);
 }
 .brand {
-  display: flex;
-  align-items: baseline;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: end;
+  gap: .15rem;
   width: fit-content;
   color: inherit;
   text-decoration: none;
@@ -67,12 +67,11 @@ button, a { font: inherit; }
   background: transparent;
   cursor: pointer;
 }
-.brand span { color: var(--lime); font-size: 1.1rem; }
-.brand b { color: #e9f1fa; font-size: 1.1rem; }
-.brand em { color: var(--lilac); font-size: 2rem; font-style: italic; }
-.season, .top-chip { font-size: .72rem; font-weight: 800; letter-spacing: .13em; }
-.season { color: #dceafb; }
-.top-chip { justify-self: end; padding: .55rem .9rem; border-radius: 999px; background: var(--blue-ink); }
+.brand-stack { display: grid; justify-items: start; line-height: .72; }
+.brand-stack small { margin: 0 0 .22rem .05rem; color: #f7fbff; font-family: Arial, Helvetica, sans-serif; font-size: .5rem; font-style: normal; font-weight: 800; letter-spacing: .03em; line-height: 1; }
+.brand-stack > span { color: var(--lime); font-size: 1.05rem; }
+.brand-stack > b { color: #e9f1fa; font-size: 1.05rem; }
+.brand > em { color: var(--lilac); font-size: 2.55rem; font-style: italic; }
 
 .quiz-wrap {
   width: min(1180px, 100%);
@@ -115,8 +114,17 @@ h1 {
   line-height: .9;
   text-transform: uppercase;
 }
+.question-start h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: .98;
+  text-transform: none;
+}
 .lead { max-width: 670px; margin: 1.4rem 0 2.4rem; color: #dce8f5; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.55; }
 .direction-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+.direction-grid.options-1 { max-width: 420px; grid-template-columns: minmax(0, 1fr); }
 .direction-grid.options-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .choice-card {
   height: auto;
@@ -146,6 +154,7 @@ h1 {
 .choice-copy small { font-size: .84rem; line-height: 1.38; opacity: .78; }
 .choice-arrow { grid-column: 2; grid-row: 1; justify-self: end; align-self: end; width: 23px; height: 23px; }
 .side-note {
+  position: relative;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -156,8 +165,15 @@ h1 {
   color: #dbe9f6;
   line-height: 1.45;
 }
-.side-note strong { color: var(--lime); }
-.asterisk { color: var(--pink); font-size: 2rem; }
+.asterisk {
+  position: absolute;
+  top: -2.65rem;
+  left: 1rem;
+  color: #f5ff65;
+  font-size: 2.35rem;
+  line-height: 1;
+  transform: rotate(12deg);
+}
 .question-view, .result-view { animation: reveal .38s ease both; }
 .back-button, .restart-button, .side-reset {
   margin-top: 1.4rem;
@@ -270,9 +286,7 @@ h1 {
 }
 @media (max-width: 720px) {
   .site-shell { padding-inline: 1rem; }
-  .topbar { grid-template-columns: 1fr auto; }
-  .season { display: none; }
-  .direction-grid, .direction-grid.options-2 { grid-template-columns: 1fr; }
+  .direction-grid, .direction-grid.options-1, .direction-grid.options-2 { grid-template-columns: 1fr; }
   .choice-card { min-height: 124px; }
   .quiz-card { min-height: 0; padding: 1.25rem; border-radius: 22px; }
   .eyebrow { margin-top: 2.2rem; }
