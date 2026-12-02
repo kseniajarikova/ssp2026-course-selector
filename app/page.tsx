@@ -36,7 +36,14 @@ type Result = {
   meta?: string;
   href?: string;
   cta?: string;
+  promos?: Promo[];
   tone: Tone;
+};
+
+type Promo = {
+  code: string;
+  discount: string;
+  validity: string;
 };
 
 const tracking = 'utm_source=ssp_selector&utm_medium=referral&utm_campaign=ssp2026';
@@ -83,7 +90,7 @@ const questions: Record<string, Question> = {
     title: 'Хочется поработать над прессом?',
     lead: 'Укрепить кор, улучшить осанку и уделить больше внимания животу.',
     options: [
-      { title: 'Да, это моя цель', text: 'Покажите курс с фокусом на мышцы кора.', next: 'result:press', tone: 'lime' },
+      { title: 'Да, это моя цель', text: 'Покажи курс с фокусом на мышцы кора.', next: 'result:press', tone: 'lime' },
       { title: 'Нет, хочу другое', text: 'Продолжить подбор короткой программы.', next: 'super-booty', tone: 'blue' },
     ],
   },
@@ -161,6 +168,19 @@ const questions: Record<string, Question> = {
   },
 };
 
+const complexPromos: Promo[] = [
+  {
+    code: 'DOITAGAIN_SP26',
+    discount: 'Скидка 2 000 ₽ на повторное прохождение',
+    validity: 'Действует по 20.01.2027 включительно',
+  },
+  {
+    code: 'HERO_SP26',
+    discount: 'Скидка 1 000 ₽ на комплексные программы любого формата',
+    validity: 'Действует с 24.12.2026 по 19.03.2027 · в СУЗ — до 29.03.2027',
+  },
+];
+
 const results: Record<string, Result> = {
   superpower: {
     kicker: 'ЗНАКОМЫЙ КУРС · НОВЫЙ СЕЗОН',
@@ -173,7 +193,7 @@ const results: Record<string, Result> = {
   vip: {
     kicker: 'ИНДИВИДУАЛЬНЫЙ МАРШРУТ',
     title: 'Премиальный формат VIP',
-    description: 'Куратор соберёт личную программу под вашу цель, самочувствие, график и предпочтения — от тренировок и питания до работы с привычками.',
+    description: 'Куратор соберёт личную программу под твою цель, самочувствие, график и предпочтения — от тренировок и питания до работы с привычками.',
     meta: 'Индивидуальная длительность · личный куратор',
     href: tracked('https://sektaschool.ru/online/sektavip', 'vip'),
     tone: 'pink',
@@ -184,6 +204,7 @@ const results: Record<string, Result> = {
     description: 'Сбалансированная программа с нарастающей сложностью: помогает улучшить форму, развить выносливость и уверенно освоить технику.',
     meta: '10 недель · для любого уровня подготовки',
     href: tracked('https://sektaschool.ru/online/basics', 'basics'),
+    promos: complexPromos,
     tone: 'lilac',
   },
   care: {
@@ -192,6 +213,7 @@ const results: Record<string, Result> = {
     description: 'Бережная работа с тренировками и питанием для тех, кто хочет вернуться к активности без изнуряющей нагрузки.',
     meta: '10 недель · плавная интенсивность',
     href: tracked('https://sektaschool.ru/online/care', 'care'),
+    promos: complexPromos,
     tone: 'lilac',
   },
   moms: {
@@ -200,6 +222,7 @@ const results: Record<string, Result> = {
     description: 'Программа послеродового восстановления с адаптированными тренировками, работой с диастазом и тазовым дном и решениями для жизни с ребёнком.',
     meta: '10 недель · бережное восстановление',
     href: tracked('https://sektaschool.ru/online/workingmom', 'working_mom'),
+    promos: complexPromos,
     tone: 'pink',
   },
   press: {
@@ -260,8 +283,8 @@ const results: Record<string, Result> = {
   },
   support: {
     kicker: 'ПОДБЕРЁМ ВМЕСТЕ',
-    title: 'Напишите команде #SEKTA',
-    description: 'Расскажите, какие курсы уже проходили, чего хочется сейчас и есть ли ограничения. Команда поможет найти подходящий следующий шаг.',
+    title: 'Напиши команде #SEKTA',
+    description: 'Расскажи, какие курсы уже проходила, чего хочется сейчас и есть ли ограничения. Команда поможет найти подходящий следующий шаг.',
     meta: 'info@sektaschool.ru',
     href: 'mailto:info@sektaschool.ru?subject=%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D1%81%D0%BB%D0%B5%D0%B4%D1%83%D1%8E%D1%89%D0%B8%D0%B9%20%D0%BA%D1%83%D1%80%D1%81',
     cta: 'Написать письмо',
@@ -291,6 +314,21 @@ const superhumanLevels = [
   },
 ];
 
+function PromoList({ promos }: { promos: Promo[] }) {
+  return (
+    <section className="promo-list" aria-label="Промокоды">
+      {promos.map((promo) => (
+        <div className="promo-card" key={promo.code}>
+          <span>ПРОМОКОД</span>
+          <code>{promo.code}</code>
+          <strong>{promo.discount}</strong>
+          <small>{promo.validity}</small>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function ResultView({ resultId, onReset }: { resultId: string; onReset: () => void }) {
   if (resultId === 'superhuman') {
     return (
@@ -317,6 +355,7 @@ function ResultView({ resultId, onReset }: { resultId: string; onReset: () => vo
             </div>
           ))}
         </div>
+        <PromoList promos={complexPromos} />
         <Button className="restart-button" onClick={onReset}><RotateCcw aria-hidden="true" /> Начать заново</Button>
       </div>
     );
@@ -334,9 +373,10 @@ function ResultView({ resultId, onReset }: { resultId: string; onReset: () => vo
           <h1>{result.title}</h1>
           <p className="lead">{result.description}</p>
         </div>
-        <span className="result-badge">{isMail ? <Mail aria-hidden="true" /> : <Sparkles aria-hidden="true" />} ВАШ РЕЗУЛЬТАТ</span>
+        <span className="result-badge">{isMail ? <Mail aria-hidden="true" /> : <Sparkles aria-hidden="true" />} ТВОЙ РЕЗУЛЬТАТ</span>
       </div>
       {result.meta && <p className="result-meta">{result.meta}</p>}
+      {result.promos && <PromoList promos={result.promos} />}
       <div className="result-actions">
         {result.href && (
           <a className="primary-link" href={result.href} target={isMail ? undefined : '_blank'} rel={isMail ? undefined : 'noreferrer'}>

@@ -189,7 +189,15 @@ h1 {
   gap: 1.5rem;
   align-items: start;
 }
-.result-heading h1 { max-width: 840px; }
+.result-heading h1 {
+  max-width: 840px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: .98;
+  text-transform: none;
+}
 .result-badge {
   display: inline-flex;
   align-items: center;
@@ -220,6 +228,27 @@ h1 {
 }
 .result-pink .result-meta { border-color: var(--pink); }
 .result-lilac .result-meta { border-color: var(--lilac); }
+.promo-list {
+  margin: .2rem 0 1.8rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.promo-card {
+  min-height: 152px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .45rem;
+  border: 1px dashed rgba(217,255,108,.72);
+  border-radius: 16px;
+  background: rgba(255,255,255,.07);
+}
+.promo-card > span { color: var(--lime); font-size: .65rem; font-weight: 900; letter-spacing: .14em; }
+.promo-card code { color: #fff; font-family: Arial, Helvetica, sans-serif; font-size: clamp(1.2rem, 2.1vw, 1.7rem); font-weight: 800; }
+.promo-card strong { font-size: .95rem; }
+.promo-card small { margin-top: auto; color: #d6e5f3; line-height: 1.4; }
 .result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
 .result-actions .restart-button { margin-top: 0; }
 .primary-link {
@@ -265,7 +294,7 @@ h1 {
 .level-wrap:nth-child(3) .level-card { background: var(--pink); }
 .level-card:hover { transform: translateY(-4px); box-shadow: 0 12px 0 rgba(3,28,55,.25); }
 .level-number { font-family: Georgia, 'Times New Roman', serif; font-style: italic; opacity: .68; }
-.level-card strong { margin-top: auto; font-family: Georgia, 'Times New Roman', serif; font-size: 1.6rem; }
+.level-card strong { margin-top: auto; font-family: Georgia, 'Times New Roman', serif; font-size: 1.6rem; font-weight: 400; }
 .level-card small { min-height: 3.4em; line-height: 1.35; opacity: .78; }
 .level-card > svg:last-child { align-self: flex-end; width: 18px; }
 .dumbbell { width: 42px !important; height: 42px; margin-left: auto; }
@@ -293,6 +322,7 @@ h1 {
   .side-note { border-radius: 22px; }
   .level-grid { grid-template-columns: 1fr; }
   .level-card { min-height: 170px; }
+  .promo-list { grid-template-columns: 1fr; }
   .result-actions { align-items: stretch; flex-direction: column; }
   .result-actions > * { width: 100%; }
 }
