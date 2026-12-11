@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
+/* oxlint-disable jsx-a11y/prefer-tag-over-role -- Group wrappers can contain action buttons. */
 function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -21,6 +22,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<'div'>) {
     />
   );
 }
+/* oxlint-enable jsx-a11y/prefer-tag-over-role */
 
 const inputGroupAddonVariants = cva(
   "text-muted-foreground h-auto gap-2 py-1.5 text-sm font-medium group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 flex cursor-text items-center justify-center select-none",
@@ -43,14 +45,21 @@ const inputGroupAddonVariants = cva(
   },
 );
 
+/* oxlint-disable jsx-a11y/prefer-tag-over-role -- Addons may contain buttons, so a button wrapper would be invalid. */
 function InputGroupAddon({
   className,
   align = 'inline-start',
   ...props
 }: React.ComponentProps<'div'> & VariantProps<typeof inputGroupAddonVariants>) {
+  const focusInput = (element: HTMLDivElement) => {
+    element.parentElement?.querySelector('input')?.focus();
+  };
+
   return (
     <div
-      role="group"
+      role="button"
+      tabIndex={0}
+      aria-label="Focus input"
       data-slot="input-group-addon"
       data-align={align}
       className={cn(inputGroupAddonVariants({ align }), className)}
@@ -58,12 +67,20 @@ function InputGroupAddon({
         if ((e.target as HTMLElement).closest('button')) {
           return;
         }
-        e.currentTarget.parentElement?.querySelector('input')?.focus();
+        focusInput(e.currentTarget);
+      }}
+      onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          focusInput(e.currentTarget);
+        }
       }}
       {...props}
     />
   );
 }
+/* oxlint-enable jsx-a11y/prefer-tag-over-role */
 
 const inputGroupButtonVariants = cva(
   'gap-2 text-sm flex items-center shadow-none',
