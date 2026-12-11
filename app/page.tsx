@@ -8,7 +8,6 @@ import {
   ExternalLink,
   Mail,
   RotateCcw,
-  Sparkle,
   Sparkles,
 } from 'lucide-react';
 
@@ -45,6 +44,7 @@ type Promo = {
   code: string;
   discount: string;
   validity: string;
+  usage?: string;
 };
 
 const tracking = 'utm_source=ssp_selector&utm_medium=referral&utm_campaign=ssp2026';
@@ -173,7 +173,8 @@ const superPowerPromos: Promo[] = [
   {
     code: 'DOITAGAIN_SP26',
     discount: 'Скидка 2 000 ₽ на повторное прохождение',
-    validity: 'Действует по 20.01.2027 включительно',
+    validity: 'С 24.12.2026 по 20.01.2027 включительно',
+    usage: 'Не более 2 применений на ученика',
   },
 ];
 
@@ -328,6 +329,7 @@ function PromoList({ promos }: { promos: Promo[] }) {
           <code>{promo.code}</code>
           <strong>{promo.discount}</strong>
           <small>{promo.validity}</small>
+          {promo.usage && <small>{promo.usage}</small>}
         </div>
       ))}
     </section>
@@ -409,8 +411,13 @@ export default function Home() {
   return (
     <main className="site-shell">
       <header className="topbar">
-        <button className="brand" onClick={reset} aria-label="Soft & Super Power — начать заново">
-          <img className="brand-logo" src="super-power-logo.svg" alt="Soft Super Power" />
+        <button className="brand" onClick={reset} aria-label="#Sekta и Soft Super Power — начать заново">
+          {/* Static GitHub Pages build uses public SVG assets. */}
+          {/* oxlint-disable-next-line next/no-img-element */}
+          <img className="brand-sekta" src="brand/logo-sekta.svg" alt="#Sekta" />
+          <span className="brand-cross" aria-hidden="true">×</span>
+          {/* oxlint-disable-next-line next/no-img-element */}
+          <img className="brand-logo" src="brand/logo-soft-super-power.svg" alt="Soft Super Power" />
         </button>
       </header>
 
@@ -441,15 +448,12 @@ export default function Home() {
           {isResult && <ResultView resultId={resultId} onReset={reset} />}
 
           {history.length > 1 && !isResult && (
-            <Button className="back-button" onClick={back}><ArrowLeft aria-hidden="true" /> Назад</Button>
+            <div className="navigation-actions">
+              <Button className="back-button" onClick={back}><ArrowLeft aria-hidden="true" /> Назад</Button>
+              <Button className="side-reset" onClick={reset}><RotateCcw aria-hidden="true" /> Сначала</Button>
+            </div>
           )}
         </div>
-
-        <aside className="side-note" aria-label="Как работает подбор">
-          <Sparkle className="asterisk" aria-hidden="true" />
-          <p>Выбирай то, что ближе по ощущениям — маршрут можно изменить в любой момент.</p>
-          {history.length > 1 && <Button className="side-reset" onClick={reset}><RotateCcw aria-hidden="true" /> Сначала</Button>}
-        </aside>
       </section>
     </main>
   );
