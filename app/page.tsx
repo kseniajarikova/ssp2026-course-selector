@@ -181,7 +181,7 @@ const superPowerPromos: Promo[] = [
 const complexPromos: Promo[] = [
   {
     code: 'HERO_SP26',
-    discount: 'Скидка 1 000 ₽ на комплексные программы любого формата',
+    discount: 'Скидка 2 000 ₽ на комплексные программы любого формата',
     validity: 'Действует с 24.12.2026 по 19.03.2027',
   },
 ];
